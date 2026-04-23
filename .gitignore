@@ -1,0 +1,9 @@
+# Screenshots (dev artifacts)
+temporary screenshots/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

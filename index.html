@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alphaeus Russell — International Business Student</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c1e3c;
+      --navy-mid: #16305a;
+      --gold: #c9971c;
+      --gold-light: #e2ad30;
+      --cream: #f7f4ee;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      margin: 0;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Navbar */
+    nav {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(12,30,60,0.4);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo-sub {
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.97rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+    .btn-nav {
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border-radius: 3px;
+      text-decoration: none;
+      box-shadow: 0 2px 12px rgba(201,151,28,0.35), 0 1px 3px rgba(201,151,28,0.2);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(201,151,28,0.45), 0 1px 4px rgba(201,151,28,0.25);
+    }
+
+    .btn-nav:active { transform: translateY(0); }
+    .btn-nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f7f4ee 0%, #eef1f8 60%, #e8edf7 100%);
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Radial gradient accents */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: 5%;
+      width: 55%;
+      height: 110%;
+      background: radial-gradient(ellipse at 70% 40%, rgba(201,151,28,0.08) 0%, transparent 65%),
+                  radial-gradient(ellipse at 30% 80%, rgba(12,30,60,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin: 0 0 1.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: #4b5563;
+      max-width: 480px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(12,30,60,0.25), 0 1px 4px rgba(12,30,60,0.15);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(12,30,60,0.3), 0 2px 6px rgba(12,30,60,0.2);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      border: 1.5px solid rgba(12,30,60,0.25);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background: rgba(12,30,60,0.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary:active { transform: translateY(0); }
+    .btn-secondary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+    /* Hero image side */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: 420px;
+      max-width: 100%;
+      padding-bottom: 72px;
+    }
+
+    /* Decorative background shape behind photo */
+    .photo-bg {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 400px;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: 200px 200px 16px 16px;
+      z-index: 0;
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      width: 320px;
+      height: 400px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 180px 180px 12px 12px;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 20px 40px rgba(12,30,60,0.35));
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      box-shadow: 0 8px 32px rgba(12,30,60,0.15), 0 2px 8px rgba(12,30,60,0.1);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 180px;
+      white-space: nowrap;
+    }
+
+    .hero-badge-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-badge-icon svg { width: 20px; height: 20px; color: var(--gold-light); fill: currentColor; }
+
+    .hero-badge-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .hero-badge-value {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .hero-badge-top {
+      position: absolute;
+      top: 32px;
+      left: -20px;
+      background: var(--gold);
+      color: #fff;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      box-shadow: 0 6px 24px rgba(201,151,28,0.4);
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      max-width: 130px;
+      text-align: center;
+    }
+
+    /* Features row */
+    .features {
+      background: var(--navy);
+      position: relative;
+      z-index: 1;
+    }
+
+    .features-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .feature-card {
+      padding: 2.2rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.2s ease;
+    }
+
+    .feature-card:last-child { border-right: none; }
+    .feature-card:hover { background: rgba(255,255,255,0.03); }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      color: var(--gold-light);
+    }
+
+    .feature-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0 0 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.5);
+      margin: 0;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(100deg, #0a1829 0%, #0c1e3c 60%, #11264a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(201,151,28,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .cta-icon-wrap {
+      width: 52px;
+      height: 52px;
+      background: rgba(201,151,28,0.15);
+      border: 1.5px solid rgba(201,151,28,0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cta-icon-wrap svg { width: 26px; height: 26px; color: var(--gold-light); }
+
+    .cta-text-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .cta-text-main span { color: var(--gold-light); }
+
+    .cta-text-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .btn-cta {
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(201,151,28,0.4), 0 1px 4px rgba(201,151,28,0.2);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,151,28,0.5), 0 2px 6px rgba(201,151,28,0.3);
+    }
+
+    .btn-cta:active { transform: translateY(0); }
+    .btn-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-visual { order: -1; }
+      .features-inner { grid-template-columns: repeat(2, 1fr); }
+      .feature-card:nth-child(2) { border-right: none; }
+      .feature-card:nth-child(1), .feature-card:nth-child(2) {
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .cta-left { flex-direction: column; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .features-inner { grid-template-columns: 1fr; }
+      .feature-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .feature-card:last-child { border-bottom: none; }
+    }
+
+    /* ===== SKILLS SECTION ===== */
+    .skills-section {
+      background: #f7f4ee;
+      padding: 5rem 0;
+    }
+
+    .skills-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-tag::before, .section-tag::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--navy);
+      margin: 0 0 0.85rem;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: #6b7280;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Featured skills */
+    .featured-skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .featured-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 4px 24px rgba(12,30,60,0.07), 0 1px 4px rgba(12,30,60,0.05);
+      border: 1px solid rgba(12,30,60,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 36px rgba(12,30,60,0.12), 0 2px 8px rgba(12,30,60,0.07);
+    }
+
+    .featured-icon-wrap {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .featured-icon-wrap svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold-light);
+    }
+
+    .featured-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    .featured-card p {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: #6b7280;
+      margin: 0 0 1.25rem;
+    }
+
+    .skill-bar-wrap { margin-top: auto; }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #9ca3af;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-bar-track {
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+      border-radius: 99px;
+    }
+
+    /* Badge grid */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge-group {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 16px rgba(12,30,60,0.05), 0 1px 3px rgba(12,30,60,0.04);
+      border: 1px solid rgba(12,30,60,0.06);
+    }
+
+    .badge-group-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #f0ece4;
+    }
+
+    .badge-cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--navy);
+      background: #f1ede5;
+      border: 1px solid rgba(12,30,60,0.1);
+      border-radius: 99px;
+      padding: 0.3rem 0.85rem;
+      cursor: default;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .badge:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    /* Tooltip via title attribute — enhanced with CSS for modern feel */
+    .badge[title]:hover::after {
+      content: attr(title);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.65rem;
+      line-height: 1.5;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      white-space: normal;
+      width: 220px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(12,30,60,0.2);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .badge[title]:hover::before {
+      content: '';
+      position: absolute;
+      bottom: calc(100% + 2px);
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--navy);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Certifications */
+    .certs-section {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+    }
+
+    .certs-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .certs-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .cert-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(201,151,28,0.15);
+      border: 1px solid rgba(201,151,28,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--gold-light);
+    }
+
+    .cert-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .cert-sub {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1024px) {
+      .featured-skills { grid-template-columns: repeat(2, 1fr); }
+      .certs-list { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .badge-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .featured-skills { grid-template-columns: 1fr; }
+      .certs-list { grid-template-columns: 1fr; }
+      .certs-section { padding: 1.5rem; }
+    }
+
+    /* Contact strip */
+    .contact-strip {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 0;
+    }
+
+    .contact-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .contact-item svg {
+      width: 14px;
+      height: 14px;
+      stroke: rgba(201,151,28,0.7);
+      flex-shrink: 0;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .contact-link:hover { color: #fff; }
+    .contact-link:hover svg { stroke: #e2ad30; }
+
+    .contact-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 560px) {
+      .contact-divider { display: none; }
+      .contact-strip-inner { gap: 0.6rem 1rem; }
+    }
+
+    /* ===== EXPERIENCE SECTION ===== */
+    .exp-section {
+      background: #f7f4ee;
+      padding: 5rem 0;
+      border-top: 1px solid rgba(12,30,60,0.06);
+    }
+
+    .exp-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Timeline spine */
+    .timeline-wrap {
+      position: relative;
+    }
+
+    .timeline-spine {
+      position: absolute;
+      left: 8px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, #c9971c 0%, rgba(12,30,60,0.18) 50%, #1a4d2e 100%);
+    }
+
+    .timeline-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .timeline-row {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    /* Node */
+    .timeline-node-wrap {
+      position: relative;
+      z-index: 10;
+      margin-top: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .timeline-node {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+    }
+
+    .node-education { background: #c9971c; box-shadow: 0 0 0 4px rgba(201,151,28,0.25); }
+    .node-sales     { background: #0c1e3c; box-shadow: 0 0 0 4px rgba(12,30,60,0.15); }
+    .node-operations{ background: #7c3aad; box-shadow: 0 0 0 4px rgba(124,58,173,0.15); }
+    .node-military  { background: #1a4d2e; box-shadow: 0 0 0 4px rgba(26,77,46,0.15); }
+    .node-bridge    { background: #9ca3af; box-shadow: 0 0 0 4px rgba(156,163,175,0.2); }
+
+    @keyframes exp-pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(201,151,28,0.4); }
+      50%       { box-shadow: 0 0 0 8px rgba(201,151,28,0.1); }
+    }
+    .node-current { animation: exp-pulse 2s ease-in-out infinite; }
+
+    /* Card */
+    .exp-card {
+      flex: 1;
+      min-width: 0;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(12,30,60,0.07);
+      border-left-width: 4px;
+      box-shadow: 0 2px 20px rgba(12,30,60,0.06);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .exp-card:hover { box-shadow: 0 6px 32px rgba(12,30,60,0.11); }
+
+    .card-education  { border-left-color: #c9971c; }
+    .card-sales      { border-left-color: #0c1e3c; }
+    .card-operations { border-left-color: #7c3aad; }
+    .card-military   { border-left-color: #1a4d2e; }
+    .card-bridge     { border-left-color: #d1d5db; }
+
+    .exp-card-inner { padding: 1.5rem; }
+
+    /* Card top row */
+    .exp-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .exp-card-meta { flex: 1; min-width: 0; }
+
+    .exp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #fff;
+      border-radius: 99px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7280;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .cat-pill svg { width: 11px; height: 11px; }
+
+    .current-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 99px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    @keyframes dot-ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+
+    .current-dot-wrap {
+      position: relative;
+      display: flex;
+      width: 6px;
+      height: 6px;
+    }
+
+    .current-dot-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #34d399;
+      opacity: 0.75;
+      animation: dot-ping 1s cubic-bezier(0,0,0.2,1) infinite;
+    }
+
+    .current-dot-core {
+      position: relative;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .exp-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0c1e3c;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .exp-company {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #9ca3af;
+      margin-top: 0.2rem;
+    }
+
+    .exp-company-dot { margin: 0 0.35rem; color: #d1d5db; }
+
+    .exp-period {
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #f7f4ee;
+      border-radius: 8px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(12,30,60,0.65);
+      white-space: nowrap;
+    }
+
+    /* Narrative */
+    .exp-narrative {
+      font-size: 0.86rem;
+      line-height: 1.78;
+      color: #6b7280;
+      margin: 0 0 0.25rem;
+    }
+
+    /* Callout */
+    .exp-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: rgba(201,151,28,0.06);
+      border: 1px solid rgba(201,151,28,0.22);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+    }
+
+    .exp-callout svg { width: 14px; height: 14px; margin-top: 2px; flex-shrink: 0; }
+
+    .exp-callout-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c9971c;
+      display: block;
+    }
+
+    .exp-callout-text {
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: rgba(12,30,60,0.78);
+      margin-top: 0.15rem;
+    }
+
+    /* Toggle button */
+    .exp-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: rgba(12,30,60,0.45);
+      padding: 0.5rem 0 0;
+      transition: color 0.15s ease;
+    }
+
+    .exp-toggle:hover, .exp-toggle:focus-visible { color: #c9971c; outline: none; }
+
+    .exp-toggle svg {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .exp-toggle.open svg { transform: rotate(180deg); }
+
+    /* Achievements */
+    .exp-achievements {
+      display: none;
+      border-top: 1px solid #f3f4f6;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+    }
+
+    .exp-achievements.visible { display: block; }
+
+    .exp-achievements-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d1d5db;
+      margin-bottom: 0.6rem;
+    }
+
+    .exp-achievements ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .exp-achievements li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.79rem;
+      line-height: 1.6;
+      color: #6b7280;
+    }
+
+    .exp-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c9971c;
+      flex-shrink: 0;
+      margin-top: 0.45rem;
+    }
+
+    /* Coursework */
+    .exp-coursework { margin-top: 1rem; }
+
+    .exp-coursework-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d1d5db;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-coursework-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .exp-coursework-list span {
+      border: 1px solid rgba(12,30,60,0.1);
+      background: rgba(12,30,60,0.03);
+      border-radius: 99px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.63rem;
+      font-weight: 500;
+      color: rgba(12,30,60,0.65);
+    }
+
+    /* Tags */
+    .exp-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #f3f4f6;
+      margin-top: 1rem;
+    }
+
+    .exp-tag {
+      display: inline-block;
+      background: #f1ede5;
+      border: 1px solid rgba(12,30,60,0.08);
+      border-radius: 99px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: #0c1e3c;
+      transition: background 0.15s ease, color 0.15s ease;
+      cursor: default;
+    }
+
+    .exp-tag:hover { background: #0c1e3c; color: #fff; }
+
+    /* Foundation banner */
+    .exp-foundation {
+      margin-top: 3rem;
+      background: #0c1e3c;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      text-align: center;
+    }
+
+    .exp-foundation-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #e2ad30;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-foundation-text {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.65);
+    }
+
+    @media (max-width: 600px) {
+      .exp-card-top { flex-direction: column; }
+      .exp-period { align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="nav-logo-name">Alphaeus Russell</span>
+        <span class="nav-logo-sub">International Business · Lynn University</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills-full">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://www.linkedin.com/in/alphaeus-russell-69127880/" target="_blank" rel="noopener noreferrer" class="btn-nav">Let's Connect</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="about">
+    <div class="hero-inner">
+
+      <!-- Left: Copy -->
+      <div>
+        <div class="hero-tag">International Business Major &amp; Student</div>
+        <h1>
+          Building Global<br/>
+          Solutions. Creating<br/>
+          <span>Lasting Impact.</span>
+        </h1>
+        <p class="hero-desc">
+          An International Business student at Lynn University with a background in finance, insurance, client service, operations, and military technical work. My experience has taught me how to build trust with diverse clients, explain complex information clearly, and operate with discipline in highly regulated environments.
+        </p>
+        <p class="hero-desc" style="margin-top: -0.75rem;">
+          I'm especially interested in the intersection of global business, finance, and relationship-based advising — bringing a practical, people-first approach built on communication, reliability, and follow-through. My goal is to grow into a business and finance professional who helps individuals and organizations make informed decisions across cultures, industries, and changing market conditions.
+        </p>
+        <div class="hero-actions">
+          <a href="#experience" class="btn-primary">View My Work</a>
+          <a href="Alphaeus_Russell_Global_Resume.pdf" class="btn-secondary" download>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Photo -->
+      <div class="hero-visual">
+        <div class="hero-photo-frame">
+          <!-- Badge top-left -->
+          <div class="hero-badge-top">
+            Global<br/>Perspective
+          </div>
+
+          <div class="photo-bg"></div>
+          <img
+            src="headshot photo.png"
+            alt="Alphaeus Russell"
+            class="hero-photo"
+          />
+
+          <!-- Badge bottom-right -->
+          <div class="hero-badge">
+            <div class="hero-badge-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2Zm0 2c.5 0 1.5.8 2.4 2.7A14.6 14.6 0 0 1 15 10H9a14.6 14.6 0 0 1 .6-3.3C10.5 4.8 11.5 4 12 4Zm-5.8 6h2.8a18.4 18.4 0 0 0 0 4H4.3A7.9 7.9 0 0 1 4 12a7.9 7.9 0 0 1 .3-2H6.2Zm9.6 0h2.9A7.9 7.9 0 0 1 20 12a7.9 7.9 0 0 1-.3 2H17a18.4 18.4 0 0 0 0-4Zm-7.8 0h6a16 16 0 0 1 0 4H8a16 16 0 0 1 0-4ZM4.7 16H7a12.6 12.6 0 0 0 2.5 4A8 8 0 0 1 4.7 16Zm9.8 4A12.6 12.6 0 0 0 17 16h2.3a8 8 0 0 1-4.8 4ZM9 16h6c-.4 1.3-1 2.5-1.6 3.3-.5.9-1 1.4-1.4 1.4s-.9-.5-1.4-1.4C10 18.5 9.4 17.3 9 16Zm-4.3-8H7a12.6 12.6 0 0 1 2.5-4A8 8 0 0 0 4.7 8ZM17 8h2.3A8 8 0 0 0 14.5 4 12.6 12.6 0 0 1 17 8Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="hero-badge-label">Currently Studying</div>
+              <div class="hero-badge-value">Lynn University<br/>Boca Raton, FL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ROW ===== -->
+  <section class="features" id="skills">
+    <div class="features-inner">
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/>
+        </svg>
+        <h3>Global Perspective</h3>
+        <p>Cross-cultural communication and international market awareness honed through diverse industry experience.</p>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <h3>Leadership &amp; Collaboration</h3>
+        <p>Proven team leadership from U.S. Air Force service and managing retail operations with measurable results.</p>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
+        </svg>
+        <h3>Strategic Planning</h3>
+        <p>Aligning business goals with long-term strategies, sharpened through finance studies and advisory roles.</p>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <h3>Delivering Results</h3>
+        <p>Consistently exceeded sales targets and maintained 100% mission readiness standards across all roles.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="skills-section" id="skills-full">
+    <div class="skills-inner">
+
+      <!-- Section header -->
+      <div class="section-header">
+        <div class="section-tag">Skills &amp; Competencies</div>
+        <h2 class="section-title">A Versatile Toolkit<br/>Built Across Industries</h2>
+        <p class="section-sub">15+ years of cross-sector experience in sales, finance, operations, compliance, and military technical service.</p>
+      </div>
+
+      <!-- Featured skills -->
+      <div class="featured-skills">
+        <div class="featured-card">
+          <div class="featured-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </div>
+          <h3>Consultative Sales</h3>
+          <p>15+ years of needs-based selling across Medicare, life insurance, and financial products. Consistently exceeded enrollment targets.</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Proficiency</span><span>95%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+          </div>
+        </div>
+        <div class="featured-card">
+          <div class="featured-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Financial Analysis</h3>
+          <p>Finance coursework at Wright State — financial modeling, valuation, and market analysis. Applied in WFG/Transamerica advisory role.</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Proficiency</span><span>80%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+        <div class="featured-card">
+          <div class="featured-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="m16 8 5 3-5 3V8z"/><path d="M1 18h20"/></svg>
+          </div>
+          <h3>Supply Chain &amp; Trade</h3>
+          <p>Coursework in Supply Chain Management and International Trade at Lynn University. Logistics accountability as Class A CDL operator.</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Proficiency</span><span>78%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div>
+          </div>
+        </div>
+        <div class="featured-card">
+          <div class="featured-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Regulatory Compliance</h3>
+          <p>Licensed Medicare agent across Advantage, Part D &amp; Supplement plans. Firearms retail compliance. Military technical standards adherence.</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Proficiency</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category badges -->
+      <div class="badge-grid">
+
+        <div class="badge-group" data-cat="sales">
+          <div class="badge-group-header">
+            <span class="badge-cat-dot" style="background:#c9971c"></span>
+            Sales &amp; Business Development
+          </div>
+          <div class="badge-list">
+            <span class="badge" title="15+ years of consultative, needs-based selling across insurance and financial products">Consultative / Solution-Based Selling</span>
+            <span class="badge" title="Managed long-term client books at WFG/Transamerica and TTec Medicare">Client Portfolio Management</span>
+            <span class="badge" title="Expanded client base through referral networks and prospecting campaigns">Business Development &amp; Market Expansion</span>
+            <span class="badge" title="Built referral networks from scratch across multiple industries">Prospecting &amp; Referral Network Building</span>
+            <span class="badge" title="Managed high-volume enrollment pipelines during Medicare Annual Enrollment Periods">High-Volume Sales Pipeline Management</span>
+            <span class="badge" title="Optimized enrollment conversion rates through consultative discovery methods">Enrollment &amp; Conversion Optimization</span>
+            <span class="badge" title="Trained and mentored junior agents on compliance and consultative sales techniques">Mentoring &amp; Sales Training</span>
+          </div>
+        </div>
+
+        <div class="badge-group" data-cat="intl">
+          <div class="badge-group-header">
+            <span class="badge-cat-dot" style="background:#2563a8"></span>
+            International Business &amp; Cross-Cultural
+          </div>
+          <div class="badge-list">
+            <span class="badge" title="Served diverse client bases across Medicare, firearms, and financial sectors with tailored communication">Cross-Cultural Communication</span>
+            <span class="badge" title="Built trust across demographics including seniors, veterans, and multicultural communities">Multicultural Client Management</span>
+            <span class="badge" title="International Market Strategy coursework — Lynn University">International Market Strategy</span>
+            <span class="badge" title="Intercultural Business Communication — Lynn University coursework">Intercultural Business Communication</span>
+            <span class="badge" title="International Trade Principles — Lynn University coursework">International Trade Principles</span>
+            <span class="badge" title="Studied emerging market dynamics as part of the Lynn University IB curriculum">Emerging Markets Awareness</span>
+            <span class="badge" title="Collaborated across military branches (Army, Marines, Air Force) at Joint Base Charleston SPAWAR">Multinational Team Collaboration</span>
+          </div>
+        </div>
+
+        <div class="badge-group" data-cat="finance">
+          <div class="badge-group-header">
+            <span class="badge-cat-dot" style="background:#1a7a52"></span>
+            Finance &amp; Advisory
+          </div>
+          <div class="badge-list">
+            <span class="badge" title="Conducted comprehensive needs analyses to match clients to appropriate financial products">Financial Needs Analysis</span>
+            <span class="badge" title="Financial modeling and valuation coursework at Wright State University">Financial Modeling &amp; Valuation</span>
+            <span class="badge" title="Market analysis methods studied at Wright State, applied in advisory contexts">Market Analysis</span>
+            <span class="badge" title="Advised clients on life, disability, and annuity products at WFG/Transamerica">Life, Disability &amp; Annuity Advisory</span>
+            <span class="badge" title="Academic study of cross-border deal structuring and international finance">Cross-Border Deal Structuring</span>
+            <span class="badge" title="Aligned client portfolios to long-term financial goals across multiple product types">Client Financial Goal Alignment</span>
+          </div>
+        </div>
+
+        <div class="badge-group" data-cat="ops">
+          <div class="badge-group-header">
+            <span class="badge-cat-dot" style="background:#7c3aad"></span>
+            Operations &amp; Supply Chain
+          </div>
+          <div class="badge-list">
+            <span class="badge" title="Supply Chain Management coursework at Lynn University">Supply Chain Management</span>
+            <span class="badge" title="Managed vendor relationships and procurement at Noir Armament">Vendor Relationship Management</span>
+            <span class="badge" title="Oversaw inventory procurement and stock levels at Noir Armament retail">Inventory Procurement</span>
+            <span class="badge" title="Class A CDL — long-haul and regional logistics, ELD compliance, on-time delivery">Logistics &amp; On-Time Delivery</span>
+            <span class="badge" title="Maintained compliance documentation across regulated industries including firearms and Medicare">Compliance Documentation</span>
+            <span class="badge" title="Managed daily store operations, staffing, and process flows at Noir Armament">Operational Process Management</span>
+          </div>
+        </div>
+
+        <div class="badge-group" data-cat="pm">
+          <div class="badge-group-header">
+            <span class="badge-cat-dot" style="background:#c95c1c"></span>
+            Project Management
+          </div>
+          <div class="badge-list">
+            <span class="badge" title="Applying PMBOK 8th Edition frameworks through Lynn University project management coursework">PMBOK Framework (8th Edition)</span>
+            <span class="badge" title="Planned and executed projects from initiation through closeout">Project Planning &amp; Execution</span>
+            <span class="badge" title="Managed stakeholder expectations across military, retail, and insurance environments">Stakeholder Management</span>
+            <span class="badge" title="Identified and mitigated operational and compliance risks across multiple roles">Risk Awareness &amp; Mitigation</span>
+            <span class="badge" title="Coordinated cross-functional teams in military and retail operational environments">Cross-Functional Team Coordination</span>
+          </div>
+        </div>
+
+        <div class="badge-group" data-cat="compliance">
+          <div class="badge-group-header">
+            <span class="badge-cat-dot" style="background:#b91c1c"></span>
+            Compliance &amp; Regulatory
+          </div>
+          <div class="badge-list">
+            <span class="badge" title="Licensed Medicare agent specializing in Advantage, Part D, and Supplement plan compliance">Medicare Advantage / Part D / Supplement</span>
+            <span class="badge" title="Held active insurance licenses across multiple states for Medicare and life products">Insurance Licensing (Multi-state)</span>
+            <span class="badge" title="Ensured strict ATF and state regulatory compliance as Store Manager at Noir Armament">Firearms Retail Regulatory Compliance</span>
+            <span class="badge" title="Adhered to USAF technical orders and safety protocols as Hydraulic Systems Mechanic">Military Technical Standards Adherence</span>
+            <span class="badge" title="Ethical Decision-Making in Multinational Environments — Lynn University coursework">Ethical Decision-Making (Multinational)</span>
+            <span class="badge" title="Applied risk-based compliance frameworks across highly regulated industries">Risk-Based Compliance Frameworks</span>
+          </div>
+        </div>
+
+        <div class="badge-group" data-cat="leadership">
+          <div class="badge-group-header">
+            <span class="badge-cat-dot" style="background:#0e7490"></span>
+            Leadership &amp; Soft Skills
+          </div>
+          <div class="badge-list">
+            <span class="badge" title="Applied structured problem-solving across insurance, logistics, and military environments">Critical Thinking &amp; Problem Solving</span>
+            <span class="badge" title="Led cross-functional teams in retail and military contexts">Team &amp; Cross-Functional Leadership</span>
+            <span class="badge" title="Maintained high performance in fully remote insurance sales roles">Self-Direction in Remote Environments</span>
+            <span class="badge" title="Successfully transitioned across six distinct industries over a 20-year career">Adaptability Across Industries</span>
+            <span class="badge" title="U.S. Air Force — Hydraulic Systems Mechanic with Honorable Service">Operational Discipline (U.S. Air Force)</span>
+            <span class="badge" title="Used active listening and discovery techniques to uncover client needs in advisory roles">Needs Discovery &amp; Active Listening</span>
+            <span class="badge" title="Consistently delivered results under deadline and regulatory pressure">Accountability Under Pressure</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Certifications -->
+      <div class="certs-section">
+        <div class="certs-header">Certifications &amp; Licenses</div>
+        <div class="certs-list">
+          <div class="cert-item">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">Licensed Medicare Insurance Agent</div>
+              <div class="cert-sub">Medicare Advantage · Part D · Supplement — Multi-state</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">Licensed Life &amp; Financial Products Agent</div>
+              <div class="cert-sub">WFG / Transamerica — Life, Disability &amp; Annuity</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="m16 8 5 3-5 3V8z"/><path d="M1 18h20"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">Class A Commercial Driver's License (CDL)</div>
+              <div class="cert-sub">Long-haul &amp; regional logistics · ELD Compliance</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">U.S. Air Force — Hydraulic Systems Mechanic</div>
+              <div class="cert-sub">Honorable Service · Heavy Equipment · Technical Orders</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div>
+              <div class="cert-name">PMBOK Guide 8th Edition</div>
+              <div class="cert-sub">Applied Framework — Lynn University Concentration in Project Management</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="exp-section" id="experience">
+    <div class="exp-inner">
+
+      <!-- Header -->
+      <div class="section-header">
+        <div class="section-tag">Experience</div>
+        <h2 class="section-title">20 Years Across<br/>Six Industries</h2>
+        <p class="section-sub">From the flight line at Charleston AFB to international business coursework at Lynn University — every chapter built on the last.</p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-wrap">
+        <div class="timeline-spine"></div>
+        <div class="timeline-entries">
+
+          <!-- 1: Lynn University (current) -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-education node-current"></div>
+            </div>
+            <div class="exp-card card-education flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        Education
+                      </span>
+                      <span class="current-pill">
+                        <span class="current-dot-wrap"><span class="current-dot-ring"></span><span class="current-dot-core"></span></span>
+                        Current
+                      </span>
+                    </div>
+                    <p class="exp-role">International Business Student</p>
+                    <p class="exp-company">Lynn University<span class="exp-company-dot">·</span>Boca Raton, FL</p>
+                  </div>
+                  <span class="exp-period">Aug 2025 – Present</span>
+                </div>
+                <p class="exp-narrative">After 15+ years in the field, I made a deliberate decision to build a global academic framework around everything I had already learned through experience. I'm deepening my knowledge of global market strategy, international trade, supply chain management, and cross-cultural leadership — applying the PMBOK framework to real-world project scenarios and preparing to compete in international business development roles.</p>
+                <div class="exp-callout">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#c9971c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <div>
+                    <span class="exp-callout-label">Current GPA</span>
+                    <span class="exp-callout-text">3.2 — consistent academic performance across a demanding international curriculum.</span>
+                  </div>
+                </div>
+                <button class="exp-toggle" onclick="toggleEntry(this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  View coursework
+                </button>
+                <div class="exp-achievements">
+                  <div class="exp-coursework">
+                    <div class="exp-coursework-label">Coursework</div>
+                    <div class="exp-coursework-list">
+                      <span>Global Market Strategy</span><span>Cross-Cultural Management</span><span>International Trade</span><span>Supply Chain Management</span><span>Project Management (PMBOK 8th Ed.)</span><span>International Finance</span><span>Emerging Markets</span><span>Ethical Decision-Making in Multinational Environments</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">International Business</span><span class="exp-tag">Global Strategy</span><span class="exp-tag">PMBOK</span><span class="exp-tag">Supply Chain</span><span class="exp-tag">Emerging Markets</span><span class="exp-tag">Cross-Cultural Leadership</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2: Knight Transportation (bridge) -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-bridge"></div>
+            </div>
+            <div class="exp-card card-bridge flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Transition
+                      </span>
+                    </div>
+                    <p class="exp-role">Professional Driver</p>
+                    <p class="exp-company">Knight Transportation<span class="exp-company-dot">·</span>Charlotte, NC</p>
+                  </div>
+                  <span class="exp-period">Sep 2024 – Jul 2025</span>
+                </div>
+                <p class="exp-narrative">An intentional reset between chapters — I took time to decompress, stay disciplined, and prepare for a full-time return to academia. Even here, I maintained a clean CDL record and upheld the same standards of reliability and accountability that have defined every role I've held.</p>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">Class A CDL</span><span class="exp-tag">Logistics</span><span class="exp-tag">Self-Accountability</span><span class="exp-tag">ELD Compliance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3: TTEC Medicare -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-sales"></div>
+            </div>
+            <div class="exp-card card-sales flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Sales &amp; Advisory
+                      </span>
+                    </div>
+                    <p class="exp-role">Medicare Insurance Sales Agent</p>
+                    <p class="exp-company">TTEC<span class="exp-company-dot">·</span>Remote · West Palm Beach, FL</p>
+                  </div>
+                  <span class="exp-period">Sep 2022 – Aug 2024</span>
+                </div>
+                <p class="exp-narrative">Managed a high-volume consultative sales pipeline, consistently exceeding enrollment quotas across Medicare Advantage, Part D, and Supplement plans. What set me apart wasn't just hitting numbers — it was <em>how</em> I hit them. I built rapport before ever mentioning a plan, understood each client's full health and financial picture, and explained options in plain language.</p>
+                <div class="exp-callout">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#c9971c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <div>
+                    <span class="exp-callout-label">Key differentiator</span>
+                    <span class="exp-callout-text">Low disenrollment rate — clients stayed on the plans I recommended, a direct measure of advice quality and trust.</span>
+                  </div>
+                </div>
+                <button class="exp-toggle" onclick="toggleEntry(this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  View achievements
+                </button>
+                <div class="exp-achievements">
+                  <div class="exp-achievements-label">Key Achievements</div>
+                  <ul>
+                    <li><span class="exp-bullet"></span>Consistently exceeded enrollment targets every period</li>
+                    <li><span class="exp-bullet"></span>Maintained low disenrollment rate — clients stayed on recommended plans</li>
+                    <li><span class="exp-bullet"></span>Served clients from diverse cultural, demographic, and socioeconomic backgrounds</li>
+                    <li><span class="exp-bullet"></span>Navigated complex compliance requirements with zero violations</li>
+                  </ul>
+                </div>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">Consultative Sales</span><span class="exp-tag">Medicare Compliance</span><span class="exp-tag">Client Retention</span><span class="exp-tag">Needs Analysis</span><span class="exp-tag">Remote Performance</span><span class="exp-tag">Regulatory Adherence</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4: Noir Armament -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-operations"></div>
+            </div>
+            <div class="exp-card card-operations flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        Operations
+                      </span>
+                    </div>
+                    <p class="exp-role">Store Manager</p>
+                    <p class="exp-company">Noir Armament<span class="exp-company-dot">·</span>West Palm Beach, FL</p>
+                  </div>
+                  <span class="exp-period">Feb 2021 – Sep 2022</span>
+                </div>
+                <p class="exp-narrative">Took full ownership of a specialty retail business in one of the most regulated consumer industries in the country. Operating largely as a solo manager, I handled vendor procurement, inventory management, compliance, and customer acquisition — while developing my own ideas to generate traffic and grow the customer base. I didn't just manage the store; I built a community around it.</p>
+                <button class="exp-toggle" onclick="toggleEntry(this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  View achievements
+                </button>
+                <div class="exp-achievements">
+                  <div class="exp-achievements-label">Key Achievements</div>
+                  <ul>
+                    <li><span class="exp-bullet"></span>Grew customer base through self-initiated traffic and marketing ideas</li>
+                    <li><span class="exp-bullet"></span>Built strong repeat clientele through relationship-first service</li>
+                    <li><span class="exp-bullet"></span>Managed all vendor relationships and inventory procurement independently</li>
+                    <li><span class="exp-bullet"></span>Maintained full compliance in a heavily regulated retail environment</li>
+                  </ul>
+                </div>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">Business Development</span><span class="exp-tag">Operations Management</span><span class="exp-tag">Regulatory Compliance</span><span class="exp-tag">Vendor Management</span><span class="exp-tag">Relationship Retention</span><span class="exp-tag">Entrepreneurial Initiative</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5: Teleperformance -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-sales"></div>
+            </div>
+            <div class="exp-card card-sales flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Sales &amp; Advisory
+                      </span>
+                    </div>
+                    <p class="exp-role">Licensed Medicare Sales Agent</p>
+                    <p class="exp-company">Teleperformance<span class="exp-company-dot">·</span>Remote · West Palm Beach, FL</p>
+                  </div>
+                  <span class="exp-period">Aug 2020 – Jan 2021</span>
+                </div>
+                <p class="exp-narrative">Licensed across 49 U.S. states — an exceptional breadth of licensure reflecting both my commitment to the profession and my ability to operate across diverse markets simultaneously. In this remote, metrics-driven role, I built genuine trust over the phone in minutes with clients from varied cultural and socioeconomic backgrounds — a skill that translates directly to international sales and cross-border client engagement.</p>
+                <div class="exp-callout">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#c9971c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <div>
+                    <span class="exp-callout-label">Standout credential</span>
+                    <span class="exp-callout-text">Licensed in 49 U.S. states — rare multi-market coverage across virtually every Medicare territory.</span>
+                  </div>
+                </div>
+                <button class="exp-toggle" onclick="toggleEntry(this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  View achievements
+                </button>
+                <div class="exp-achievements">
+                  <div class="exp-achievements-label">Key Achievements</div>
+                  <ul>
+                    <li><span class="exp-bullet"></span>Licensed in 49 states — rare multi-market coverage</li>
+                    <li><span class="exp-bullet"></span>Consistently high conversion in a remote, self-accountable environment</li>
+                    <li><span class="exp-bullet"></span>Rapidly adapted communication style to diverse client backgrounds</li>
+                    <li><span class="exp-bullet"></span>Maintained strong performance in a high-volume, metrics-tracked setting</li>
+                  </ul>
+                </div>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">Multi-State Licensed</span><span class="exp-tag">Remote Sales</span><span class="exp-tag">Rapid Rapport Building</span><span class="exp-tag">Cross-Market Experience</span><span class="exp-tag">Self-Accountability</span><span class="exp-tag">Consultative Enrollment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6: WFG / Transamerica -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-sales"></div>
+            </div>
+            <div class="exp-card card-sales flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Sales &amp; Advisory
+                      </span>
+                    </div>
+                    <p class="exp-role">Life Insurance &amp; Financial Products Agent</p>
+                    <p class="exp-company">WFG / Transamerica<span class="exp-company-dot">·</span>Columbus, OH</p>
+                  </div>
+                  <span class="exp-period">Aug 2009 – Mar 2015</span>
+                </div>
+                <p class="exp-narrative">Built an independent book of business from zero — no warm leads, no hand-holding — through cold outreach, community engagement, and the kind of trust that takes years to earn. Over six years, I helped families make some of the most important financial decisions of their lives. I didn't just sell products; I became a trusted advisor, and I mentored newer agents on prospecting, compliance, and client communication.</p>
+                <button class="exp-toggle" onclick="toggleEntry(this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  View achievements
+                </button>
+                <div class="exp-achievements">
+                  <div class="exp-achievements-label">Key Achievements</div>
+                  <ul>
+                    <li><span class="exp-bullet"></span>Built a client book entirely from scratch through cold outreach</li>
+                    <li><span class="exp-bullet"></span>Created a self-sustaining referral network that generated ongoing new business</li>
+                    <li><span class="exp-bullet"></span>Advised families on life, disability, and annuity products with long-term financial goals in mind</li>
+                    <li><span class="exp-bullet"></span>Mentored new agents on prospecting strategy and compliance best practices</li>
+                    <li><span class="exp-bullet"></span>Sustained performance across a 6-year tenure — demonstrating consistency and commitment</li>
+                  </ul>
+                </div>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">Financial Advisory</span><span class="exp-tag">Book of Business</span><span class="exp-tag">Referral Network</span><span class="exp-tag">Client Stewardship</span><span class="exp-tag">Mentorship</span><span class="exp-tag">Long-Term Relationships</span><span class="exp-tag">Entrepreneurial Sales</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7: MRAP Specialist -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-military"></div>
+            </div>
+            <div class="exp-card card-military flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Military
+                      </span>
+                    </div>
+                    <p class="exp-role">MRAP Electronic Systems Specialist</p>
+                    <p class="exp-company">EMA/SCIS · Supporting SPAWAR<span class="exp-company-dot">·</span>Joint Base Charleston, SC</p>
+                  </div>
+                  <span class="exp-period">Aug 2007 – Sep 2008</span>
+                </div>
+                <p class="exp-narrative">This was the role that made the cost of failure real. As part of a joint military program spanning the U.S. Army, Marine Corps, and Air Force, I installed mission-critical communications and electronic countermeasure systems on MRAP vehicles — armor built to protect troops from IEDs in active combat zones. Every system I touched had to work. The precision this role demanded still shows up in every professional environment I enter.</p>
+                <button class="exp-toggle" onclick="toggleEntry(this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  View achievements
+                </button>
+                <div class="exp-achievements">
+                  <div class="exp-achievements-label">Key Achievements</div>
+                  <ul>
+                    <li><span class="exp-bullet"></span>Installed Blue Force Tracking (BFT), Talk Net communications, and electronic jamming/countermeasure systems</li>
+                    <li><span class="exp-bullet"></span>Worked across joint U.S. military branches (Army, Marine Corps, Air Force)</li>
+                    <li><span class="exp-bullet"></span>Operated with zero margin for error — mission-critical systems protecting soldiers' lives</li>
+                    <li><span class="exp-bullet"></span>Contributed to accelerating MRAP fielding to active combat zones overseas</li>
+                  </ul>
+                </div>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">Mission-Critical Systems</span><span class="exp-tag">Joint Military Operations</span><span class="exp-tag">Multicultural Collaboration</span><span class="exp-tag">Technical Precision</span><span class="exp-tag">High-Stakes Execution</span><span class="exp-tag">Electronic Systems Integration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8: U.S. Air Force -->
+          <div class="timeline-row">
+            <div class="timeline-node-wrap">
+              <div class="timeline-node node-military"></div>
+            </div>
+            <div class="exp-card card-military flex-1">
+              <div class="exp-card-inner">
+                <div class="exp-card-top">
+                  <div class="exp-card-meta">
+                    <div class="exp-pills">
+                      <span class="cat-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Military
+                      </span>
+                    </div>
+                    <p class="exp-role">Hydraulic Systems Mechanic</p>
+                    <p class="exp-company">United States Air Force<span class="exp-company-dot">·</span>Charleston AFB, SC</p>
+                  </div>
+                  <span class="exp-period">Aug 2004 – Jul 2007</span>
+                </div>
+                <p class="exp-narrative">The Air Force gave me something no civilian job could: troubleshooting under real pressure, cross-functional teamwork across backgrounds that couldn't be more different, and the composure to stay focused when the stakes are high. I maintained 100% mission readiness on heavy equipment through disciplined adherence to technical orders and strict safety protocols. This was the foundation — discipline, precision, and a team-first mindset — that every chapter of my career has been built on.</p>
+                <button class="exp-toggle" onclick="toggleEntry(this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  View achievements
+                </button>
+                <div class="exp-achievements">
+                  <div class="exp-achievements-label">Key Achievements</div>
+                  <ul>
+                    <li><span class="exp-bullet"></span>Maintained 100% mission readiness on critical Air Force heavy equipment</li>
+                    <li><span class="exp-bullet"></span>Developed rapid troubleshooting skills with zero margin for error</li>
+                    <li><span class="exp-bullet"></span>Built natural cross-functional collaboration across diverse teams and backgrounds</li>
+                    <li><span class="exp-bullet"></span>Established the foundational discipline and composure under pressure that defines my work ethic today</li>
+                  </ul>
+                </div>
+                <div class="exp-tags-wrap">
+                  <span class="exp-tag">U.S. Air Force</span><span class="exp-tag">Mission Readiness</span><span class="exp-tag">Zero-Defect Mindset</span><span class="exp-tag">Cross-Functional Teams</span><span class="exp-tag">Technical Discipline</span><span class="exp-tag">Composure Under Pressure</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /timeline-entries -->
+      </div><!-- /timeline-wrap -->
+
+      <!-- Foundation banner -->
+      <div class="exp-foundation">
+        <p class="exp-foundation-label">The Foundation</p>
+        <p class="exp-foundation-text">Military service didn't just shape my work ethic — it defined how I operate under pressure, lead across cultures, and hold myself to standards that don't change based on who's watching.</p>
+      </div>
+
+    </div><!-- /exp-inner -->
+  </section>
+
+  <script>
+    function toggleEntry(btn) {
+      const panel = btn.nextElementSibling;
+      const isOpen = panel.classList.contains('visible');
+      panel.classList.toggle('visible', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+      btn.querySelector('span:last-child') && (btn.querySelector('span:last-child').textContent = isOpen ? btn.dataset.open : btn.dataset.close);
+      // Update label text
+      const label = btn.childNodes[btn.childNodes.length - 1];
+      if (label && label.nodeType === 3) {
+        label.textContent = isOpen ? ' View achievements' : ' Hide details';
+      }
+    }
+  </script>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner" id="contact">
+    <div class="cta-inner">
+      <div class="cta-left">
+        <div class="cta-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cta-text-main">
+            International Business Major<br/>
+            <span>with a Concentration in Project Management</span>
+          </div>
+          <div class="cta-text-sub">
+            Let's connect and create opportunities that make a difference.
+          </div>
+        </div>
+      </div>
+      <a href="https://www.linkedin.com/in/alphaeus-russell-69127880/" target="_blank" rel="noopener noreferrer" class="btn-cta">Let's Connect</a>
+    </div>
+
+    <!-- Contact info strip -->
+    <div class="contact-strip">
+      <div class="contact-strip-inner">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Alphaeus Russell</span>
+        </div>
+        <div class="contact-divider"></div>
+        <a href="tel:+15619715559" class="contact-item contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 17z"/>
+          </svg>
+          <span>(561) 971-5559</span>
+        </a>
+        <div class="contact-divider"></div>
+        <a href="mailto:alphaeus.russell@gmail.com" class="contact-item contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span>alphaeus.russell@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
